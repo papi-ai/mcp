@@ -98,5 +98,5 @@ An MCP tool runs code you do not control, and its description is written by the 
 ## Requirements
 
 - PHP 8.2+ with `ext-iconv`
-- `papi-ai/papi-core` ^0.15.6
+- `papi-ai/papi-core`, which Composer installs alongside
 - A PSR-18 client and PSR-17 factories, for remote servers
