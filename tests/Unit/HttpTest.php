@@ -28,7 +28,7 @@ function servedOverHttp(): array
     fclose($probe);
     $log = (string) tempnam(sys_get_temp_dir(), 'papi-mcp-http');
 
-    $process = proc_open([PHP_BINARY, '-S', $address, __DIR__ . '/../Fixtures/server.php'], [['pipe', 'r'], ['file', '/dev/null', 'w'], ['file', $log, 'w']], $pipes);
+    $process = proc_open([PHP_BINARY, '-S', $address, __DIR__ . '/../Fixtures/server.php'], [['pipe', 'r'], ['null'], ['file', $log, 'w']], $pipes);
 
     for ($attempt = 0; $attempt < 50 && !str_contains((string) file_get_contents($log), 'started'); ++$attempt) {
         usleep(100_000);
