@@ -99,7 +99,9 @@ An MCP tool runs code you do not control, and its description is written by the 
 
 ## Requirements
 
-- PHP 8.2+ with `ext-iconv`
+- PHP 8.3+ with `ext-iconv`
+- On Windows, PHP 8.5+ for a stdio server: before it, PHP reports an idle pipe as readable and the read
+  never returns. Remote servers work on every version.
 - `papi-ai/papi-core`, which Composer installs alongside
 - A PSR-18 client and PSR-17 factories, for remote servers
 

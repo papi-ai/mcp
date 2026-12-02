@@ -21,5 +21,22 @@ use Mcp\Client\Transport\StdioTransport;
  */
 function fixtureServer(array $flags = []): StdioTransport
 {
-    return new StdioTransport(PHP_BINARY, [__DIR__ . '/Fixtures/server.php', ...$flags]);
+    return stdioServer([__DIR__ . '/Fixtures/server.php', ...$flags]);
+}
+
+/**
+ * PHP run with the given arguments as a stdio server.
+ *
+ * Skips the test where that cannot work: before PHP 8.5, Windows reports an idle pipe as
+ * readable, and the SDK's transport then blocks reading it.
+ *
+ * @param list<string> $arguments
+ */
+function stdioServer(array $arguments): StdioTransport
+{
+    if (PHP_OS_FAMILY === 'Windows' && PHP_VERSION_ID < 80500) {
+        test()->markTestSkipped('A stdio server needs PHP 8.5 or newer on Windows.');
+    }
+
+    return new StdioTransport(PHP_BINARY, $arguments);
 }

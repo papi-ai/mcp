@@ -13,7 +13,6 @@
 declare(strict_types=1);
 
 use Mcp\Client\Client;
-use Mcp\Client\Transport\StdioTransport;
 use PapiAI\Core\Contracts\ToolInterface;
 use PapiAI\Mcp\McpException;
 use PapiAI\Mcp\McpServer;
@@ -96,7 +95,7 @@ describe('McpServer', function () {
     })->throws(McpException::class, 'The MCP server "papi-fixture" has tools "admin.users.list" and "admin_users_list", which both reach the model as "admin_users_list". Leave one out with "only".');
 
     it('says which server it could not reach', function () {
-        (new McpServer(new StdioTransport(PHP_BINARY, ['-r', 'exit(3);']), client: Client::builder()->setInitTimeout(2)->build()))->tools();
+        (new McpServer(stdioServer(['-r', 'exit(3);']), client: Client::builder()->setInitTimeout(2)->build()))->tools();
     })->throws(McpException::class, 'Could not list the tools of the MCP server:');
 
     it('says which tool it could not run', function () {
