@@ -34,6 +34,7 @@ jobs:
   tests:
     name: Tests (PHP ${{ matrix.php }}, ${{ matrix.os }})
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 6
     strategy:
       fail-fast: false
       matrix:
@@ -52,4 +53,4 @@ jobs:
         run: composer test:coverage
       - name: Run the tests
         if: matrix.os != 'ubuntu-latest'
-        run: composer test
+        run: vendor/bin/pest --teamcity
